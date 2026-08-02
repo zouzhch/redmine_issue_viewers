@@ -23,6 +23,29 @@ module IssueViewers
         return true if user && user.logged? && extra_viewer_ids.include?(user.id)
         super
       end
+
+      # 编辑权限判断，跟 visible? 对称：
+      # 只要该用户是"被额外授权查看"的人，就默认视为只读——
+      #   - 如果这个 issue 正好分配（担当）给他本人，允许编辑；
+      #   - 否则一律不允许编辑，哪怕他所在角色本身拥有"编辑问题"权限也不行。
+      # 不是额外查看名单里的用户，完全走 Redmine 原生 editable? 判断，不受影响。
+      def editable?(user = User.current)
+        if user && user.logged? && extra_viewer_ids.include?(user.id)
+          return assigned_to_user?(user)
+        end
+        super
+      end
+
+      # 判断 issue 是否分配给了这个用户本人（担当人），
+      # 同时兼容"分配给用户组、该用户是组成员"的情况。
+      def assigned_to_user?(user)
+        return false unless assigned_to && user
+        if assigned_to.is_a?(Group)
+          assigned_to.user_ids.include?(user.id)
+        else
+          assigned_to_id == user.id
+        end
+      end
     end
 
     module ClassMethods

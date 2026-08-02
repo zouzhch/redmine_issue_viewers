@@ -13,7 +13,7 @@ Redmine::Plugin.register :redmine_issue_viewers do
   name 'Redmine Issue Extra Viewers plugin'
   author 'Your Team'
   description '在不改变 Redmine 原生权限体系的前提下，为单个 issue 单独指定额外可查看的用户（无视原有角色/权限限制）'
-  version '0.3.0'
+  version '0.4.0'
   url 'https://example.com'
   author_url 'https://example.com'
 
