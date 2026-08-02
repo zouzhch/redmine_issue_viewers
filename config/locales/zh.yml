@@ -1,0 +1,5 @@
+zh:
+  label_issue_viewers: "可查看当前问题的用户"
+  label_no_extra_viewers: "尚未指定额外可查看人。"
+  permission_manage_issue_viewers: "管理 issue 的额外查看名单"
+  label_select_users_to_notify: "请选择要追加的用户"

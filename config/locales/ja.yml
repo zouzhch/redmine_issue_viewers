@@ -1,0 +1,5 @@
+ja:
+  label_issue_viewers: "このチケットを閲覧できるユーザー"
+  label_no_extra_viewers: "追加閲覧者はまだ指定されていません。"
+  permission_manage_issue_viewers: "チケットの追加閲覧者を管理する"
+  label_select_users_to_notify: "追加するユーザーを選択してください"

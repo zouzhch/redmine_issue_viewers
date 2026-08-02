@@ -1,0 +1,38 @@
+<% if defined?(issue) && issue && User.current.allowed_to?(:manage_issue_viewers, issue.project) %>
+  <div id="issue-viewers-box" class="box">
+    <h3><%= l(:label_issue_viewers) %></h3>
+
+    <% if issue.issue_viewers.any? %>
+      <ul style="margin:0 0 6px 16px;">
+        <% issue.issue_viewers.includes(:user).each do |iv| %>
+          <li style="margin-bottom:2px;">
+            <%= link_to_user iv.user %>
+            <%= link_to l(:button_delete),
+                        issue_issue_viewer_path(issue_id: issue.id, id: iv.user_id),
+                        method: :delete,
+                        data: { confirm: l(:text_are_you_sure) },
+                        class: 'icon icon-del' %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="nodata"><%= l(:label_no_extra_viewers) %></p>
+    <% end %>
+
+    <%= form_tag issue_issue_viewers_path(issue_id: issue.id), method: :post do %>
+      <label for="issue_viewer_user_ids" style="display:block;margin-bottom:4px;">
+        <%= l(:label_select_users_to_notify) %>
+      </label>
+      <% available_users = issue.project.users.sorted.reject { |u| issue.extra_viewer_ids.include?(u.id) } %>
+      <%= select_tag 'user_ids[]',
+                      options_from_collection_for_select(available_users, :id, :name),
+                      multiple: true,
+                      size: 5,
+                      id: 'issue_viewer_user_ids',
+                      style: 'width:100%;' %>
+      <div style="margin-top:6px;">
+        <%= submit_tag l(:button_add), class: 'button-small' %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

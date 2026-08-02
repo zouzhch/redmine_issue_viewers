@@ -1,0 +1,5 @@
+en:
+  label_issue_viewers: "Users who can view this issue"
+  label_no_extra_viewers: "No extra viewers granted yet."
+  permission_manage_issue_viewers: "Manage extra viewers for issues"
+  label_select_users_to_notify: "Please select the users to add"
