@@ -3,3 +3,4 @@ en:
   label_no_extra_viewers: "No extra viewers granted yet."
   permission_manage_issue_viewers: "Manage extra viewers for issues"
   label_select_users_to_notify: "Please select the users to add"
+  label_issue_viewers_edit_denied: "You only have view access to this issue and cannot modify it. Please contact the assignee or the project administrator."

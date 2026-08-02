@@ -3,3 +3,4 @@ ja:
   label_no_extra_viewers: "追加閲覧者はまだ指定されていません。"
   permission_manage_issue_viewers: "チケットの追加閲覧者を管理する"
   label_select_users_to_notify: "追加するユーザーを選択してください"
+  label_issue_viewers_edit_denied: "このチケットは閲覧のみ許可されており、編集はできません。編集が必要な場合は、担当者またはプロジェクト管理者にご連絡ください。"

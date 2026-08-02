@@ -3,3 +3,4 @@ zh:
   label_no_extra_viewers: "尚未指定额外可查看人。"
   permission_manage_issue_viewers: "管理 issue 的额外查看名单"
   label_select_users_to_notify: "请选择要追加的用户"
+  label_issue_viewers_edit_denied: "您对该问题仅有查看权限，无法进行修改。如需修改，请联系该问题的担当人或项目管理员。"
